@@ -99,6 +99,7 @@ class Defaults {
     static let systemWideMouseDownApps = JSONDefault<Set<String>>(key:"systemWideMouseDownApps", defaultValue: Set<String>(["org.languagetool.desktop", "com.microsoft.teams2"]))
     static let internalTilingNotified = BoolDefault(key: "internalTilingNotified")
     static let screensOrderedByX = OptionalBoolDefault(key: "screensOrderedByX")
+    static let maximizeOnDisplayChange = OptionalBoolDefault(key: "maximizeOnDisplayChange")
     static var array: [Default] = [
         launchOnLogin,
         disabledApps,
@@ -183,6 +184,7 @@ class Defaults {
         systemWideMouseDown,
         systemWideMouseDownApps,
         screensOrderedByX,
+        maximizeOnDisplayChange,
         showAdditionalSizesInMenu
     ]
 }
