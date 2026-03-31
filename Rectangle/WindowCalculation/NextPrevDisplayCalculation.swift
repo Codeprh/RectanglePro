@@ -25,7 +25,13 @@ class NextPrevDisplayCalculation: WindowCalculation {
 
         if let screen = screen {
             let rectParams = params.asRectParams(visibleFrame: screen.adjustedVisibleFrame(params.ignoreTodo))
-            
+
+            // 如果启用了跨显示器自动最大化，直接最大化窗口
+            if Defaults.maximizeOnDisplayChange.userEnabled {
+                let rectResult = WindowCalculationFactory.maximizeCalculation.calculateRect(rectParams)
+                return WindowCalculationResult(rect: rectResult.rect, screen: screen, resultingAction: .maximize)
+            }
+
             if Defaults.attemptMatchOnNextPrevDisplay.userEnabled {
                 if let lastAction = params.lastAction,
                    let calculation = WindowCalculationFactory.calculationsByAction[lastAction.action] {
